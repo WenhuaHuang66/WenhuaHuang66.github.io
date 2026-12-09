@@ -20,19 +20,91 @@ layout: none
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: #fff; color: #222; }
     body { min-height: 100vh; padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); }
-    .slogan { text-align: center; font-size: 1.1em; font-weight: 700; color: #E67E22; margin: 8px 0 28px; letter-spacing: 0.5px; }
+    .slogan { text-align: center; font-size: 1.1em; font-weight: 700; color: #E67E22; margin: 8px 0 20px; letter-spacing: 0.5px; }
+
+    /* Mode switcher */
+    .mode-switch { display: flex; gap: 4px; margin-bottom: 20px; background: #f0f4f8; border-radius: 10px; padding: 4px; }
+    .mode-btn { flex: 1; padding: 10px 8px; background: transparent; border: none; border-radius: 7px; font-size: 15px; cursor: pointer; color: #666; transition: all .15s; }
+    .mode-btn.active { background: #fff; color: #0066cc; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+
     .search-row { display: flex; gap: 8px; margin-bottom: 16px; }
     .search-row input { flex: 1; padding: 12px 14px; border: 1.5px solid #ddd; border-radius: 8px; font-size: 16px; outline: none; }
     .search-row input:focus { border-color: #0066cc; box-shadow: 0 0 0 2px rgba(0,102,204,0.15); }
     .search-row button { padding: 12px 22px; background: #0066cc; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 500; cursor: pointer; }
     .search-row button:active { background: #0055aa; }
+
     .result { font-size: 15px; color: #666; margin-bottom: 24px; min-height: 1em; }
     .result .label { font-weight: 600; color: #222; margin-bottom: 10px; }
-    .result img { max-width: 100%; max-height: 260px; border: 1px solid #eee; border-radius: 8px; padding: 8px; background: #fff; display: block; margin: 0 auto; }
+    .result img.struct { max-width: 100%; max-height: 260px; border: 1px solid #eee; border-radius: 8px; padding: 8px; background: #fff; display: block; margin: 0 auto; }
     .result .smiles { font-size: 12px; color: #999; margin-top: 10px; word-break: break-all; font-family: Menlo, Consolas, monospace; }
-    .history-title { font-size: 12px; color: #aaa; margin: 28px 0 10px; letter-spacing: 0.5px; }
+    .struct-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .struct-actions button { padding: 9px 16px; background: #0066cc; color: #fff; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; }
+    .struct-actions button:active { background: #0055aa; }
+    .struct-actions button.secondary { background: #E67E22; }
+    .struct-actions button.secondary:active { background: #cf6f16; }
+    .struct-actions button.ghost { background: #6c757d; }
+    .struct-actions button.ghost:active { background: #5a6268; }
+
+    /* Jigsaw game */
+    .jigsaw-wrap { text-align: center; }
+    .jigsaw-tip { font-size: 12px; color: #999; margin: 6px 0 12px; line-height: 1.5; }
+    .jigsaw-board { position: relative; margin: 0 auto; background: #f4f6f8; border-radius: 10px; overflow: hidden; box-shadow: inset 0 0 0 2px #dde3e9; transition: box-shadow .3s, background .3s; }
+    .jigsaw-board.jigsaw-solved { box-shadow: inset 0 0 0 2px rgba(0,0,0,0); background: #fff; animation: jigsawPop .5s ease-out; }
+    @keyframes jigsawPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+    .jigsaw-tile { position: absolute; top: 0; left: 0; background-repeat: no-repeat; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.95); box-shadow: 0 2px 5px rgba(0,0,0,0.14); cursor: pointer; will-change: transform; transition: transform .24s cubic-bezier(.2,.8,.3,1), border-color .35s, box-shadow .35s; }
+    .jigsaw-tile:active { filter: brightness(0.97); }
+    .jigsaw-status { font-size: 13px; color: #666; margin: 12px 0 0; min-height: 1.2em; }
+    .jigsaw-status.done { color: #E67E22; font-weight: 600; }
+
+    /* Loading animation: swivel last trimmed structure */
+    .loading-box { text-align: center; padding: 12px 0; }
+    .loading-swivel-wrap {
+      display: inline-block;
+      perspective: 600px;
+      padding: 8px;
+      margin: 4px 0;
+    }
+    .loading-swivel-img {
+      display: block;
+      animation: swivelY 2.4s ease-in-out infinite;
+      transform-origin: center center;
+    }
+    @keyframes swivelY {
+      0%   { transform: rotateY(-28deg); }
+      50%  { transform: rotateY(28deg); }
+      100% { transform: rotateY(-28deg); }
+    }
+    .loading-dots { font-size: 14px; color: #666; margin-top: 8px; }
+
+    .hint { font-size: 12px; color: #aaa; margin: -8px 0 16px; line-height: 1.5; }
+
+    /* Reaction equation */
+    .reaction-box { background: #fafafa; border: 1px solid #eee; border-radius: 10px; padding: 16px 12px; margin-bottom: 14px; }
+    .reaction-equation { display: flex; align-items: center; justify-content: center; gap: 14px; overflow-x: auto; padding: 12px 8px; }
+    .rxn-compound { display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+    .rxn-compound img { display: block; }
+    .rxn-name { font-size: 12px; color: #333; margin-top: 8px; text-align: center; max-width: 120px; word-break: break-word; line-height: 1.2; }
+    .rxn-missing { width: 56px; height: 56px; border: 1.5px dashed #ccc; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #bbb; font-size: 11px; text-align: center; background: #fff; }
+    .rxn-plus, .rxn-arrow { font-size: 20px; font-weight: bold; flex-shrink: 0; line-height: 1; }
+    .rxn-plus { color: #0066cc; }
+    .rxn-arrow { color: #E67E22; font-size: 22px; }
+
+    .reaction-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .reaction-actions button { padding: 9px 16px; background: #0066cc; color: #fff; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; }
+    .reaction-actions button:active { background: #0055aa; }
+    .reaction-actions button.secondary { background: #6c757d; }
+    .reaction-actions button.secondary:active { background: #5a6268; }
+
+    .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 14px; z-index: 9999; opacity: 0; transition: opacity .2s; pointer-events: none; }
+    .toast.show { opacity: 1; }
+
+    .history-title { font-size: 12px; color: #aaa; margin: 24px 0 10px; letter-spacing: 0.5px; }
     .history-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .history-item { padding: 7px 14px; background: #f0f4f8; color: #0066cc; border-radius: 18px; font-size: 14px; cursor: pointer; border: none; }
+    .history-item { padding: 7px 14px; background: #f0f4f8; color: #0066cc; border-radius: 18px; font-size: 14px; cursor: pointer; border: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .history-item:active { background: #e0e8f0; }
     .history-empty { color: #ccc; font-size: 13px; font-style: italic; }
   </style>
@@ -40,46 +112,100 @@ layout: none
 <body>
   <p class="slogan">Understand and enjoy chemistry!</p>
 
-  <div class="search-row">
-    <input type="text" id="compound-input" placeholder="请输入化合物名（如苯或benzene）" onkeydown="if(event.key==='Enter')doSearch()" autocapitalize="off" autocomplete="off"/>
-    <button onclick="doSearch()">搜索</button>
+  <div class="mode-switch">
+    <button class="mode-btn active" id="mode-compound-btn" onclick="switchMode('compound')">化合物搜索</button>
+    <button class="mode-btn" id="mode-reaction-btn" onclick="switchMode('reaction')">反应式搜索</button>
   </div>
 
-  <div id="compound-result" class="result"></div>
+  <!-- Compound search mode -->
+  <div id="compound-mode">
+    <div class="search-row">
+      <input type="text" id="compound-input" placeholder="请输入化合物名（如苯或benzene）" onkeydown="if(event.key==='Enter')doSearch()" autocapitalize="off" autocomplete="off"/>
+      <button onclick="doSearch()">搜索</button>
+    </div>
+    <div id="compound-result" class="result"></div>
+    <div class="history-title">最近搜索</div>
+    <div id="history-list" class="history-list"></div>
+  </div>
 
-  <div class="history-title">最近搜索</div>
-  <div id="history-list" class="history-list"></div>
+  <!-- Reaction search mode -->
+  <div id="reaction-mode" style="display:none">
+    <div class="search-row">
+      <input type="text" id="reaction-input" placeholder="乙烯+丁二烯-->环己烯" onkeydown="if(event.key==='Enter')doReactionSearch()" autocapitalize="off" autocomplete="off"/>
+      <button onclick="doReactionSearch()">搜索</button>
+    </div>
+    <div class="hint">反应物之间用 + 连接，反应物与产物之间用 --> 或 → 或 = 连接。支持中英文。</div>
+    <div id="reaction-result" class="result"></div>
+    <div class="history-title">最近反应</div>
+    <div id="reaction-history-list" class="history-list"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
 
   <script>
     // Chinese-English dictionary (verified professional names)
-    const ZH_EN_DICT = {"苯":"Benzene","甲苯":"Toluene","二甲苯":"Xylene","苯乙烯":"Styrene","萘":"Naphthalene","蒽":"Anthracene","菲":"Phenanthrene","联苯":"Biphenyl","苯酚":"Phenol","苯胺":"Aniline","苯甲醛":"Benzaldehyde","苯甲酸":"Benzoic acid","苯甲醚":"Anisole","硝基苯":"Nitrobenzene","甲醇":"Methanol","乙醇":"Ethanol","丙醇":"Propanol","异丙醇":"Isopropanol","丁醇":"Butanol","乙二醇":"Ethylene glycol","甘油":"Glycerol","甲醛":"Formaldehyde","乙醛":"Acetaldehyde","丙酮":"Acetone","环己酮":"Cyclohexanone","甲酸":"Formic acid","乙酸":"Acetic acid","草酸":"Oxalic acid","柠檬酸":"Citric acid","乳酸":"Lactic acid","水杨酸":"Salicylic acid","阿司匹林":"Aspirin","乙醚":"Diethyl ether","四氢呋喃":"Tetrahydrofuran","乙腈":"Acetonitrile","二氯甲烷":"Dichloromethane","氯仿":"Chloroform","四氯化碳":"Carbon tetrachloride","环己烷":"Cyclohexane","己烷":"Hexane","葡萄糖":"Glucose","果糖":"Fructose","蔗糖":"Sucrose","麦芽糖":"Maltose","乳糖":"Lactose","淀粉":"Starch","纤维素":"Cellulose","尿素":"Urea","甘氨酸":"Glycine","丙氨酸":"Alanine","缬氨酸":"Valine","亮氨酸":"Leucine","异亮氨酸":"Isoleucine","苯丙氨酸":"Phenylalanine","酪氨酸":"Tyrosine","色氨酸":"Tryptophan","丝氨酸":"Serine","苏氨酸":"Threonine","半胱氨酸":"Cysteine","甲硫氨酸":"Methionine","蛋氨酸":"Methionine","赖氨酸":"Lysine","精氨酸":"Arginine","组氨酸":"Histidine","天冬氨酸":"Aspartic acid","谷氨酸":"Glutamic acid","咖啡因":"Caffeine","尼古丁":"Nicotine","胆固醇":"Cholesterol","乙酸乙酯":"Ethyl acetate","乙酸酐":"Acetic anhydride","二甲基亚砜":"Dimethyl sulfoxide","二甲基甲酰胺":"Dimethylformamide"};
+    const ZH_EN_DICT = {"苯":"Benzene","甲苯":"Toluene","二甲苯":"Xylene","苯乙烯":"Styrene","萘":"Naphthalene","蒽":"Anthracene","菲":"Phenanthrene","联苯":"Biphenyl","苯酚":"Phenol","苯胺":"Aniline","苯甲醛":"Benzaldehyde","苯甲酸":"Benzoic acid","苯甲醚":"Anisole","硝基苯":"Nitrobenzene","甲醇":"Methanol","乙醇":"Ethanol","丙醇":"Propanol","异丙醇":"Isopropanol","丁醇":"Butanol","乙二醇":"Ethylene glycol","甘油":"Glycerol","甲醛":"Formaldehyde","乙醛":"Acetaldehyde","丙酮":"Acetone","环己酮":"Cyclohexanone","甲酸":"Formic acid","乙酸":"Acetic acid","草酸":"Oxalic acid","柠檬酸":"Citric acid","乳酸":"Lactic acid","水杨酸":"Salicylic acid","阿司匹林":"Aspirin","乙醚":"Diethyl ether","四氢呋喃":"Tetrahydrofuran","乙腈":"Acetonitrile","二氯甲烷":"Dichloromethane","氯仿":"Chloroform","四氯化碳":"Carbon tetrachloride","环己烷":"Cyclohexane","己烷":"Hexane","葡萄糖":"Glucose","果糖":"Fructose","蔗糖":"Sucrose","麦芽糖":"Maltose","乳糖":"Lactose","淀粉":"Starch","纤维素":"Cellulose","尿素":"Urea","甘氨酸":"Glycine","丙氨酸":"Alanine","缬氨酸":"Valine","亮氨酸":"Leucine","异亮氨酸":"Isoleucine","苯丙氨酸":"Phenylalanine","酪氨酸":"Tyrosine","色氨酸":"Tryptophan","丝氨酸":"Serine","苏氨酸":"Threonine","半胱氨酸":"Cysteine","甲硫氨酸":"Methionine","蛋氨酸":"Methionine","赖氨酸":"Lysine","精氨酸":"Arginine","组氨酸":"Histidine","天冬氨酸":"Aspartic acid","谷氨酸":"Glutamic acid","咖啡因":"Caffeine","香豆素":"Coumarin","尼古丁":"Nicotine","胆固醇":"Cholesterol","乙酸乙酯":"Ethyl acetate","乙酸酐":"Acetic anhydride","二甲基亚砜":"Dimethyl sulfoxide","二甲基甲酰胺":"Dimethylformamide","乙烯":"Ethylene","丁二烯":"Butadiene","环己烯":"Cyclohexene","氢气":"Hydrogen","氧气":"Oxygen","氮气":"Nitrogen","氯气":"Chlorine","水":"Water","二氧化碳":"Carbon dioxide","一氧化碳":"Carbon monoxide","氨":"Ammonia","氯化氢":"Hydrogen chloride","硫酸":"Sulfuric acid","硝酸":"Nitric acid","氢氧化钠":"Sodium hydroxide","碳酸钠":"Sodium carbonate","氯化钠":"Sodium chloride"};
+
+    // ---- Mode switching ----
+    function switchMode(mode) {
+      document.getElementById('compound-mode').style.display = (mode === 'compound') ? '' : 'none';
+      document.getElementById('reaction-mode').style.display = (mode === 'reaction') ? '' : 'none';
+      document.getElementById('mode-compound-btn').classList.toggle('active', mode === 'compound');
+      document.getElementById('mode-reaction-btn').classList.toggle('active', mode === 'reaction');
+    }
+
+    // ---- Toast ----
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(function() { t.classList.remove('show'); }, 1800);
+    }
 
     // ---- LocalStorage history (max 5 entries) ----
     const HISTORY_KEY = 'compoundSearchHistory';
-    function loadHistory() { try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; } catch(e) { return []; } }
-    function saveHistoryItem(entry) {
-      let h = loadHistory().filter(function(x) { return x.query !== entry.query; });
+    const RXN_HISTORY_KEY = 'reactionSearchHistory';
+    function loadHistory(key) { try { return JSON.parse(localStorage.getItem(key)) || []; } catch(e) { return []; } }
+    function saveHistoryItem(key, entry) {
+      let h = loadHistory(key).filter(function(x) { return x.query !== entry.query; });
       h.unshift(entry);
       h = h.slice(0, 5);
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(h));
-      renderHistory();
+      localStorage.setItem(key, JSON.stringify(h));
+      if (key === HISTORY_KEY) renderHistory();
+      else renderReactionHistory();
     }
     function renderHistory() {
-      var h = loadHistory();
+      var h = loadHistory(HISTORY_KEY);
       var box = document.getElementById('history-list');
-      if (h.length === 0) {
-        box.innerHTML = '<span class="history-empty">暂无搜索记录</span>';
-        return;
-      }
+      if (h.length === 0) { box.innerHTML = '<span class="history-empty">暂无搜索记录</span>'; return; }
       box.innerHTML = h.map(function(e, i) {
         return '<button class="history-item" onclick="restoreHistory(' + i + ')" title="' + (e.enName || '') + '">' + e.query + '</button>';
       }).join('');
     }
     function restoreHistory(i) {
-      var e = loadHistory()[i];
+      var e = loadHistory(HISTORY_KEY)[i];
       if (e) {
-        showCompoundResult(e.query, e.enName, e.imageUrl, e.smiles);
+        var trimmed = (e.trimmedDataUrl && e.trimmedWidth && e.trimmedHeight)
+          ? { dataUrl: e.trimmedDataUrl, width: e.trimmedWidth, height: e.trimmedHeight }
+          : null;
+        showCompoundResult(e.query, e.enName, e.imageUrl, e.smiles || '', e.cas || '', trimmed);
         document.getElementById('compound-input').value = e.query;
+      }
+    }
+    function renderReactionHistory() {
+      var h = loadHistory(RXN_HISTORY_KEY);
+      var box = document.getElementById('reaction-history-list');
+      if (h.length === 0) { box.innerHTML = '<span class="history-empty">暂无反应记录</span>'; return; }
+      box.innerHTML = h.map(function(e, i) {
+        return '<button class="history-item" onclick="restoreReactionHistory(' + i + ')" title="' + e.query + '">' + e.query + '</button>';
+      }).join('');
+    }
+    function restoreReactionHistory(i) {
+      var e = loadHistory(RXN_HISTORY_KEY)[i];
+      if (e) {
+        document.getElementById('reaction-input').value = e.query;
+        doReactionSearch();
       }
     }
 
@@ -103,33 +229,22 @@ layout: none
       return "";
     }
 
-    function showCompoundResult(query, enName, imageUrl, smiles) {
-      var result = document.getElementById('compound-result');
-      var label = (query !== enName) ? (query + " (" + enName + ")") : query;
-      var html = '<div><div class="label">' + label + '</div>';
-      if (imageUrl) {
-        html += '<img src="' + imageUrl + '" alt="' + enName + '" onerror="this.parentElement.innerHTML=\'<p>没搜到此化合物结构式。</p>\'">';
-      }
-      if (smiles) html += '<div class="smiles">SMILES: ' + smiles + '</div>';
-      html += '</div>';
-      result.innerHTML = html;
+    function probeImage(url) {
+      return new Promise(function(resolve) {
+        var img = new Image();
+        img.onload = function() { resolve(true); };
+        img.onerror = function() { resolve(false); };
+        img.src = url;
+      });
     }
 
-    async function doSearch() {
-      var input = document.getElementById('compound-input');
-      var result = document.getElementById('compound-result');
-      var query = input.value.trim();
-      if (!query) { result.innerHTML = '请输入化合物名。'; return; }
-
-      result.innerHTML = '正在查询...';
-
-      // Resolve Chinese name to English
-      var enName = query;
-      if (hasChinese(query)) {
-        enName = await translateZhToEn(query);
-        if (!enName) { result.innerHTML = '没搜到此化合物结构式。'; return; }
+    // Resolve a single compound name -> { query, enName, imageUrl, smiles, cas, error }
+    async function resolveCompound(name) {
+      var enName = name;
+      if (hasChinese(name)) {
+        enName = await translateZhToEn(name);
+        if (!enName) return { query: name, enName: '', imageUrl: '', smiles: '', cas: '', error: true };
       }
-
       // Try OPSIN first
       try {
         var opsinUrl = 'https://www.ebi.ac.uk/opsin/api/name/' + encodeURIComponent(enName) + '.json';
@@ -143,33 +258,715 @@ layout: none
             } else if (data.smiles) {
               imageUrl = 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/smiles/' + encodeURIComponent(data.smiles) + '/PNG';
             }
-            showCompoundResult(query, enName, imageUrl, data.smiles || '');
-            saveHistoryItem({ query: query, enName: enName, imageUrl: imageUrl, smiles: data.smiles || '', timestamp: Date.now() });
-            return;
+            var cas = await fetchCasNumber(enName);
+            return { query: name, enName: enName, imageUrl: imageUrl, smiles: data.smiles || '', cas: cas };
           }
         }
       } catch (e) { /* fall through */ }
-
       // Fallback: direct PubChem name → PNG probe
       var pubchemUrl = 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/' + encodeURIComponent(enName) + '/PNG';
-      var img = new Image();
-      img.onload = function() {
-        showCompoundResult(query, enName, pubchemUrl, '');
-        saveHistoryItem({ query: query, enName: enName, imageUrl: pubchemUrl, smiles: '', timestamp: Date.now() });
-      };
-      img.onerror = function() { result.innerHTML = '没搜到此化合物结构式。'; };
-      img.src = pubchemUrl;
+      var ok = await probeImage(pubchemUrl);
+      if (ok) {
+        var cas2 = await fetchCasNumber(enName);
+        return { query: name, enName: enName, imageUrl: pubchemUrl, smiles: '', cas: cas2 };
+      }
+      return { query: name, enName: enName, imageUrl: '', smiles: '', cas: '', error: true };
     }
 
-    // Register SW
+    // Fetch CAS number from PubChem synonyms list
+    async function fetchCasNumber(enName) {
+      try {
+        var url = 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/' + encodeURIComponent(enName) + '/synonyms/JSON';
+        var resp = await fetch(url);
+        if (!resp.ok) return '';
+        var data = await resp.json();
+        var info = data && data.InformationList && data.InformationList.Information;
+        if (!info || !info.length) return '';
+        var synonyms = info[0].Synonym || [];
+        // Match standard CAS format: digits-digits-digits
+        var casRe = /^\d+-\d+-\d+$/;
+        for (var i = 0; i < synonyms.length; i++) {
+          if (casRe.test(synonyms[i])) return synonyms[i];
+        }
+        return '';
+      } catch (e) { return ''; }
+    }
+
+    function showCompoundResult(query, enName, imageUrl, smiles, cas, trimmed) {
+      var result = document.getElementById('compound-result');
+      var isChinese = hasChinese(query);
+      var namePart = isChinese ? enName : query;
+      var casSuffix = cas ? 'CAS No. ' + cas : '';
+      var label;
+      if (isChinese) {
+        label = casSuffix
+          ? query + ' (' + namePart + ', ' + casSuffix + ')'
+          : query + ' (' + namePart + ')';
+      } else {
+        label = casSuffix
+          ? namePart + ' (' + casSuffix + ')'
+          : namePart;
+      }
+      currentCompound = { query: query, enName: enName, imageUrl: imageUrl, smiles: smiles, cas: cas, trimmed: trimmed, labelText: label };
+      var html = '<div><div class="label">' + label + '</div>';
+      if (imageUrl) {
+        if (trimmed) {
+          html += '<img class="struct" src="' + trimmed.dataUrl + '" width="' + trimmed.width + '" height="' + trimmed.height + '" alt="' + enName + '" style="max-width:100%;max-height:260px;border:1px solid #eee;border-radius:8px;background:#fff;display:block;margin:0 auto;padding:8px;"/>';
+        } else {
+          html += '<img class="struct" src="' + imageUrl + '" alt="' + enName + '" onerror="this.parentElement.innerHTML=\'<p>没搜到此化合物结构式。</p>\'">';
+        }
+      }
+      if (smiles) html += '<div class="smiles">SMILES: ' + smiles + '</div>';
+      if (imageUrl) {
+        html += '<div class="struct-actions">'
+             + '<button onclick="copyStructure()">复制结构式</button>'
+             + '<button class="secondary" onclick="startJigsaw()">玩拼结构游戏</button>'
+             + '</div>';
+      }
+      html += '</div>';
+      result.innerHTML = html;
+    }
+
+    async function doSearch() {
+      var input = document.getElementById('compound-input');
+      var result = document.getElementById('compound-result');
+      var query = input.value.trim();
+      if (!query) { result.innerHTML = '请输入化合物名。'; return; }
+
+      // Kick off loading swivel animation with last trimmed structure (or benzene fallback)
+      jigsaw = null;
+      renderLoadingBox(getLastTrimmedSource());
+
+      var enName = query;
+      if (hasChinese(query)) {
+        enName = await translateZhToEn(query);
+        if (!enName) { result.innerHTML = '没搜到此化合物结构式。'; return; }
+      }
+      var c = await resolveCompound(query);
+      if (c.error) { result.innerHTML = '没搜到此化合物结构式。'; return; }
+
+      // Trim white margins before display so user sees a margin-free image immediately.
+      var trimmed = null;
+      if (c.imageUrl) {
+        try { trimmed = await trimImageToDataUrl(c.imageUrl, '300x300', 8); } catch(e) { trimmed = null; }
+      }
+      showCompoundResult(c.query, c.enName, c.imageUrl, c.smiles, c.cas, trimmed);
+      saveHistoryItem(HISTORY_KEY, { query: c.query, enName: c.enName, imageUrl: c.imageUrl, smiles: c.smiles, cas: c.cas, trimmedDataUrl: trimmed ? trimmed.dataUrl : '', trimmedWidth: trimmed ? trimmed.width : 0, trimmedHeight: trimmed ? trimmed.height : 0, timestamp: Date.now() });
+    }
+
+    // ============ Reaction search ============
+    function parseReaction(expr) {
+      // Normalize and split by arrow separators
+      var arrowRe = /--+>|=+>|→|⇒|⟶|➝|=>|=/;
+      var parts = expr.split(arrowRe);
+      if (parts.length < 2) {
+        return { reactants: [], products: [], error: '请用 --> 或 → 或 = 分隔反应物和产物。' };
+      }
+      var left = parts[0] || '';
+      var right = parts.slice(1).join(''); // in case multiple arrows, take rest as products
+      var reactants = left.split('+').map(function(s) { return s.trim(); }).filter(Boolean);
+      var products = right.split('+').map(function(s) { return s.trim(); }).filter(Boolean);
+      if (reactants.length === 0 || products.length === 0) {
+        return { reactants: [], products: [], error: '反应物和产物都不能为空。' };
+      }
+      return { reactants: reactants, products: products };
+    }
+
+    var currentReaction = null; // { query, reactants, products, compounds }
+
+    function renderReactionEquation() {
+      var r = currentReaction;
+      var result = document.getElementById('reaction-result');
+      // All trimmed structures share one height (cropped, never scaled); show 1:1 original pixels
+      var displayH = 0;
+      r.compounds.forEach(function(c) { if (c && c.trimmed && c.trimmed.height > displayH) displayH = c.trimmed.height; });
+      if (!displayH) displayH = 72;
+
+      function compoundHtml(c, fallbackName) {
+        var name = (c && c.enName && c.query !== c.enName) ? c.query + ' (' + c.enName + ')' : fallbackName;
+        var html = '<div class="rxn-compound">';
+        if (c && c.trimmed) {
+          html += '<img src="' + c.trimmed.dataUrl + '" width="' + c.trimmed.width + '" height="' + c.trimmed.height + '" alt="' + (c.enName || c.query) + '">';
+        } else if (c && c.imageUrl) {
+          // Fallback: cropping unavailable (e.g. CORS), show original image
+          html += '<img src="' + c.imageUrl + '" style="height:' + displayH + 'px;" alt="' + (c.enName || c.query) + '">';
+        } else {
+          html += '<div class="rxn-missing" style="height:' + displayH + 'px;">未找到</div>';
+        }
+        html += '<div class="rxn-name">' + name + '</div></div>';
+        return html;
+      }
+
+      var html = '<div class="reaction-box"><div class="reaction-equation">';
+      var idx = 0;
+      r.reactants.forEach(function(rn, i) {
+        if (i > 0) html += '<span class="rxn-plus">+</span>';
+        html += compoundHtml(r.compounds[idx++], rn);
+      });
+      html += '<span class="rxn-arrow">→</span>';
+      r.products.forEach(function(pn, i) {
+        if (i > 0) html += '<span class="rxn-plus">+</span>';
+        html += compoundHtml(r.compounds[idx++], pn);
+      });
+      html += '</div></div>';
+      html += '<div class="reaction-actions"><button onclick="copyReaction()">复制反应式</button></div>';
+      result.innerHTML = html;
+    }
+
+    async function doReactionSearch() {
+      var input = document.getElementById('reaction-input');
+      var result = document.getElementById('reaction-result');
+      var query = input.value.trim();
+      if (!query) { result.innerHTML = '请输入反应式，例如：乙烯+丁二烯-->环己烯'; return; }
+
+      var parsed = parseReaction(query);
+      if (parsed.error) { result.innerHTML = parsed.error; return; }
+
+      result.innerHTML = '正在查询各化合物结构式...';
+
+      var allNames = parsed.reactants.concat(parsed.products);
+      var compounds = await Promise.all(allNames.map(function(n) { return resolveCompound(n); }));
+
+      // Scan content bounds first, then crop all structures to the tallest height (no scaling)
+      var scanned = await scanStructures(compounds, '300x300');
+      var cropped = cropStructuresUniform(scanned, 8);
+      compounds.forEach(function(c, i) { if (cropped.items[i]) c.trimmed = cropped.items[i]; });
+
+      currentReaction = {
+        query: query,
+        reactants: parsed.reactants,
+        products: parsed.products,
+        compounds: compounds
+      };
+      renderReactionEquation();
+      saveHistoryItem(RXN_HISTORY_KEY, { query: query, timestamp: Date.now() });
+    }
+
+    // Load image via fetch blob to avoid canvas CORS taint; fallback to CORS direct load
+    function loadImageForCanvas(url) {
+      return fetch(url).then(function(resp) { return resp.blob(); }).then(function(blob) {
+        return new Promise(function(resolve, reject) {
+          var img = new Image();
+          img.onload = function() { URL.revokeObjectURL(img.src); resolve(img); };
+          img.onerror = reject;
+          img.src = URL.createObjectURL(blob);
+        });
+      }).catch(function() {
+        return new Promise(function(resolve, reject) {
+          var img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = function() { resolve(img); };
+          img.onerror = reject;
+          img.src = url;
+        });
+      });
+    }
+
+    // Append an image_size parameter to a PubChem PNG url
+    function withImageSize(url, size) {
+      return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'image_size=' + size;
+    }
+
+    // Scan non-white content bounds of a structure image (no cropping yet)
+    function scanContentBounds(img) {
+      var sw = img.naturalWidth || img.width;
+      var sh = img.naturalHeight || img.height;
+      if (!sw || !sh) return null;
+      var src = document.createElement('canvas');
+      src.width = sw; src.height = sh;
+      var sctx = src.getContext('2d');
+      sctx.drawImage(img, 0, 0);
+      var data;
+      try {
+        data = sctx.getImageData(0, 0, sw, sh).data;
+      } catch (e) {
+        return null; // canvas tainted
+      }
+      var minX = sw, minY = sh, maxX = -1, maxY = -1;
+      var threshold = 245; // near-white pixels treated as blank
+      for (var y = 0; y < sh; y++) {
+        for (var x = 0; x < sw; x++) {
+          var i = (y * sw + x) * 4;
+          if (data[i + 3] > 10 && (data[i] < threshold || data[i + 1] < threshold || data[i + 2] < threshold)) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX < 0 || maxY < 0) return null; // fully blank
+      return { img: img, minX: minX, minY: minY, maxX: maxX, maxY: maxY };
+    }
+
+    function loadAndScanImage(url) {
+      return loadImageForCanvas(url).then(function(img) {
+        return scanContentBounds(img);
+      }).catch(function() { return null; });
+    }
+
+    // Trim all four white margins and output a dataUrl (1:1, no scaling).
+    // Reusable by copyStructure, loading animation, and history persistence.
+    async function trimImageToDataUrl(imageUrl, size, pad) {
+      size = size || '300x300';
+      pad = (pad != null) ? pad : 8;
+      var sc = await loadAndScanImage(withImageSize(imageUrl, size));
+      if (!sc) return null;
+      var w = sc.maxX - sc.minX + 1 + pad * 2;
+      var h = sc.maxY - sc.minY + 1 + pad * 2;
+      var canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(sc.img, -(sc.minX - pad), -(sc.minY - pad));
+      return { dataUrl: canvas.toDataURL('image/png'), width: w, height: h };
+    }
+
+    // Crop one scanned structure to a uniform height, content vertically centered.
+    // Pure crop on original pixels -- never scales, so no distortion / jaggies.
+    function cropToUniformHeight(sc, targetH, pad) {
+      var contentW = sc.maxX - sc.minX + 1;
+      var outW = contentW + pad * 2;
+      var out = document.createElement('canvas');
+      out.width = outW; out.height = targetH;
+      var ctx = out.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, outW, targetH);
+      // Map original coords so content is horizontally padded and vertically centered
+      var offsetX = sc.minX - pad;
+      var offsetY = (sc.minY + sc.maxY + 1) / 2 - targetH / 2;
+      ctx.drawImage(sc.img, -offsetX, -offsetY); // areas beyond source stay white
+      return out;
+    }
+
+    async function scanStructures(compounds, size) {
+      return Promise.all(compounds.map(function(c) {
+        if (c && c.imageUrl) return loadAndScanImage(withImageSize(c.imageUrl, size));
+        return null;
+      }));
+    }
+
+    // First find the tallest content height, then crop ALL structures to that height.
+    function cropStructuresUniform(scanned, pad) {
+      var maxContentH = 0;
+      scanned.forEach(function(sc) {
+        if (sc) {
+          var h = sc.maxY - sc.minY + 1;
+          if (h > maxContentH) maxContentH = h;
+        }
+      });
+      if (maxContentH === 0) return { items: scanned.map(function() { return null; }), height: 0 };
+      var uniformH = maxContentH + pad * 2;
+      var items = scanned.map(function(sc) {
+        if (!sc) return null;
+        var canvas = cropToUniformHeight(sc, uniformH, pad);
+        return { canvas: canvas, dataUrl: canvas.toDataURL('image/png'), width: canvas.width, height: canvas.height };
+      });
+      return { items: items, height: uniformH };
+    }
+
+    async function copyReaction() {
+      var r = currentReaction;
+      if (!r) { showToast('没有可复制的反应式'); return; }
+      showToast('正在生成图片...');
+
+      try {
+        // Reuse structures already cropped at 300x300 to a uniform height (1:1, no reload, no scaling)
+        var items = r.compounds.map(function(c) { return c && c.trimmed ? c.trimmed : null; });
+        var imgHeight = 0;
+        items.forEach(function(t) { if (t && t.height > imgHeight) imgHeight = t.height; });
+        if (!imgHeight) imgHeight = 120;
+        var labelHeight = 30;
+        var gap = 26;
+        var pad = 24;
+        var opW = 26;
+
+        // Build sequence: [compound, '+', compound, '->', compound, '+', compound]
+        var seq = [];
+        var ci = 0;
+        function pushCompound(t, name) {
+          seq.push({ type: 'compound', t: t, w: t ? t.width : 72, name: name });
+        }
+        r.reactants.forEach(function(rn, i) {
+          if (i > 0) seq.push({ type: 'op', text: '+' });
+          pushCompound(items[ci++], rn);
+        });
+        seq.push({ type: 'op', text: '→' });
+        r.products.forEach(function(pn, i) {
+          if (i > 0) seq.push({ type: 'op', text: '+' });
+          pushCompound(items[ci++], pn);
+        });
+
+        var totalW = pad * 2;
+        seq.forEach(function(s, i) {
+          if (i > 0) totalW += gap;
+          totalW += (s.type === 'op') ? opW : s.w;
+        });
+        var totalH = imgHeight + labelHeight + pad * 2;
+
+        var canvas = document.createElement('canvas');
+        canvas.width = totalW;
+        canvas.height = totalH;
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, totalW, totalH);
+
+        var x = pad;
+        var yImg = pad;
+        var yLabel = pad + imgHeight + 12;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+
+        seq.forEach(function(s, i) {
+          if (i > 0) x += gap;
+          if (s.type === 'op') {
+            var fontSize = Math.round(imgHeight * 0.26);
+            ctx.fillStyle = s.text === '→' ? '#E67E22' : '#0066cc';
+            ctx.font = 'bold ' + fontSize + 'px sans-serif';
+            ctx.fillText(s.text, x + opW / 2, yImg + (imgHeight - fontSize) / 2);
+            x += opW;
+          } else {
+            if (s.t) {
+              ctx.drawImage(s.t.canvas, x, yImg); // 1:1 original pixels, no scaling
+            } else {
+              ctx.strokeStyle = '#ccc';
+              ctx.setLineDash([4, 4]);
+              ctx.strokeRect(x, yImg, s.w, imgHeight);
+              ctx.setLineDash([]);
+              ctx.fillStyle = '#bbb';
+              ctx.font = '14px sans-serif';
+              ctx.fillText('未找到', x + s.w / 2, yImg + imgHeight / 2 - 7);
+            }
+            ctx.fillStyle = '#333';
+            ctx.font = '15px sans-serif';
+            ctx.fillText(s.name, x + s.w / 2, yLabel);
+            x += s.w;
+          }
+        });
+
+        canvas.toBlob(function(blob) {
+          if (!blob) { showToast('图片生成失败'); return; }
+          if (navigator.clipboard && window.ClipboardItem) {
+            navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function() {
+              showToast('反应式已复制为图片，可直接粘贴');
+            }).catch(function() {
+              downloadCanvas(canvas);
+            });
+          } else {
+            downloadCanvas(canvas);
+          }
+        }, 'image/png');
+      } catch (e) {
+        showToast('生成图片失败，请重试');
+      }
+    }
+
+    function downloadCanvas(canvas, filename) {
+      filename = filename || 'reaction.png';
+      var a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('浏览器不支持复制图片，已下载为 ' + filename);
+    }
+
+    // ---- Copy a single compound structure with white margins trimmed ----
+    var currentCompound = null;
+
+    async function copyStructure() {
+      var c = currentCompound;
+      if (!c || !c.imageUrl) { showToast('没有可复制的结构式'); return; }
+      showToast('正在生成图片...');
+
+      try {
+        // Reuse already-trimmed dataUrl if available (saved after previous trim), else compute now
+        var trimmed = c.trimmed ? c.trimmed : await trimImageToDataUrl(c.imageUrl, '300x300', 8);
+        if (!trimmed) { showToast('生成图片失败，请重试'); return; }
+
+        var img = new Image();
+        img.onload = function() {
+          var canvas = document.createElement('canvas');
+          canvas.width = trimmed.width; canvas.height = trimmed.height;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, trimmed.width, trimmed.height);
+          ctx.drawImage(img, 0, 0);
+          canvas.toBlob(function(blob) {
+            if (!blob) { showToast('图片生成失败'); return; }
+            if (navigator.clipboard && window.ClipboardItem) {
+              navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function() {
+                showToast('结构式已复制为图片，可直接粘贴');
+              }).catch(function() {
+                downloadCanvas(canvas, 'structure.png');
+              });
+            } else {
+              downloadCanvas(canvas, 'structure.png');
+            }
+          }, 'image/png');
+        };
+        img.onerror = function() { showToast('生成图片失败，请重试'); };
+        img.src = trimmed.dataUrl;
+      } catch (e) {
+        showToast('生成图片失败，请重试');
+      }
+    }
+
+    // ---- Jigsaw game: cut the structure into 3x3 tiles, slide to restore ----
+    var jigsaw = null;
+
+    function jigsawNeighbors(pos) {
+      var r = Math.floor(pos / 3), c = pos % 3, out = [];
+      if (r > 0) out.push(pos - 3);
+      if (r < 2) out.push(pos + 3);
+      if (c > 0) out.push(pos - 1);
+      if (c < 2) out.push(pos + 1);
+      return out;
+    }
+
+    function jigsawIsSolved(board) {
+      for (var i = 0; i < 9; i++) if (board[i] !== i) return false;
+      return true;
+    }
+
+    async function startJigsaw() {
+      var c = currentCompound;
+      if (!c) { showToast('请先搜索一个化合物'); return; }
+      showToast('正在切割结构式...');
+
+      // Use a 600x600 source so enlarged tiles stay sharp
+      var src = '', iw = 0, ih = 0;
+      if (c.imageUrl) {
+        try {
+          var t = await trimImageToDataUrl(c.imageUrl, '600x600', 8);
+          if (t) { src = t.dataUrl; iw = t.width; ih = t.height; }
+        } catch (e) {}
+      }
+      if (!src && c.trimmed) { src = c.trimmed.dataUrl; iw = c.trimmed.width; ih = c.trimmed.height; }
+      if (!src) { showToast('准备拼图失败，请重试'); return; }
+
+      // Fit the board into the result area, keeping the structure's aspect ratio
+      var resEl = document.getElementById('compound-result');
+      var availW = Math.max(220, Math.min(320, (resEl.clientWidth || 320) - 8));
+      var availH = 320;
+      var boardW = availW, boardH = boardW * (ih / iw);
+      if (boardH > availH) { boardH = availH; boardW = boardH * (iw / ih); }
+      boardW = Math.round(boardW); boardH = Math.round(boardH);
+      var tileW = boardW / 3, tileH = boardH / 3;
+
+      // Shuffle with random legal moves from the solved state (always solvable)
+      var board = [0,1,2,3,4,5,6,7,8]; // tile id 8 is the blank
+      var blank = 8;
+      for (var k = 0; k < 160; k++) {
+        var nb = jigsawNeighbors(blank);
+        var pick = nb[Math.floor(Math.random() * nb.length)];
+        board[blank] = board[pick];
+        board[pick] = 8;
+        blank = pick;
+      }
+      if (jigsawIsSolved(board)) {
+        var nb2 = jigsawNeighbors(blank);
+        board[blank] = board[nb2[0]];
+        board[nb2[0]] = 8;
+      }
+
+      jigsaw = { board: board, tileW: tileW, tileH: tileH, boardW: boardW, boardH: boardH, moves: 0, start: Date.now(), solved: false, tiles: [], src: src };
+
+      var label = c.labelText || c.query;
+      resEl.innerHTML = '<div class="jigsaw-wrap">'
+        + '<div class="label">' + label + '</div>'
+        + '<div class="jigsaw-tip">点击空白格旁边的图块移动，还原完整结构。结构越复杂越好玩，试试香豆素（Coumarin）。</div>'
+        + '<div id="jigsaw-board" class="jigsaw-board" style="width:' + boardW + 'px;height:' + boardH + 'px;"></div>'
+        + '<div id="jigsaw-status" class="jigsaw-status">步数 0</div>'
+        + '<div class="struct-actions">'
+        + '<button class="secondary" onclick="startJigsaw()">重新打乱</button>'
+        + '<button class="ghost" onclick="exitJigsaw()">返回结构式</button>'
+        + '</div></div>';
+
+      var boardEl = document.getElementById('jigsaw-board');
+      for (var id = 0; id < 8; id++) {
+        var el = document.createElement('div');
+        el.className = 'jigsaw-tile';
+        el.style.width = tileW + 'px';
+        el.style.height = tileH + 'px';
+        el.style.backgroundImage = 'url("' + src + '")';
+        el.style.backgroundSize = boardW + 'px ' + boardH + 'px';
+        el.style.backgroundPosition = (-(id % 3) * tileW) + 'px ' + (-Math.floor(id / 3) * tileH) + 'px';
+        el.dataset.id = id;
+        el.setAttribute('role', 'button');
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('aria-label', '图块 ' + (id + 1));
+        el.addEventListener('click', onJigsawTileClick);
+        el.addEventListener('keydown', function(ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onJigsawTileClick.call(this); }
+        });
+        boardEl.appendChild(el);
+        jigsaw.tiles.push(el);
+      }
+      animateJigsawIntro();
+    }
+
+    function animateJigsawIntro() {
+      var j = jigsaw;
+      if (!j) return;
+      var boardEl = document.getElementById('jigsaw-board');
+      var cx = j.boardW / 2 - j.tileW / 2;
+      var cy = j.boardH / 2 - j.tileH / 2;
+
+      // Collapse all tiles to the centre: the picture is "torn apart"
+      j.tiles.forEach(function(el) {
+        el.style.transition = 'none';
+        el.style.transform = 'translate(' + cx + 'px,' + cy + 'px) scale(0.12) rotate(' + (Math.random() * 50 - 25) + 'deg)';
+        el.style.opacity = '0';
+      });
+      void boardEl.offsetWidth; // force reflow before animating
+
+      // Fly every piece to its shuffled slot, staggered
+      requestAnimationFrame(function() {
+        j.board.forEach(function(tileId, pos) {
+          if (tileId === 8) return;
+          var el = j.tiles[tileId];
+          el.style.transition = 'transform .52s cubic-bezier(.2,.9,.25,1), opacity .28s ease';
+          el.style.transitionDelay = (tileId * 45) + 'ms';
+          el.style.transform = 'translate(' + ((pos % 3) * j.tileW) + 'px,' + (Math.floor(pos / 3) * j.tileH) + 'px) scale(1) rotate(0deg)';
+          el.style.opacity = '1';
+        });
+        setTimeout(function() {
+          j.tiles.forEach(function(el) {
+            el.style.transition = 'transform .24s cubic-bezier(.2,.8,.3,1), border-color .35s, box-shadow .35s, opacity .2s';
+            el.style.transitionDelay = '0ms';
+          });
+        }, 900);
+      });
+    }
+
+    function onJigsawTileClick() {
+      var j = jigsaw;
+      if (!j || j.solved) return;
+      var id = parseInt(this.dataset.id, 10);
+      var pos = j.board.indexOf(id);
+      var blank = j.board.indexOf(8);
+      if (jigsawNeighbors(blank).indexOf(pos) < 0) return; // only tiles next to the blank can slide
+
+      j.board[blank] = id;
+      j.board[pos] = 8;
+      j.moves++;
+
+      this.style.transform = 'translate(' + ((blank % 3) * j.tileW) + 'px,' + (Math.floor(blank / 3) * j.tileH) + 'px)';
+      document.getElementById('jigsaw-status').textContent = '步数 ' + j.moves;
+
+      if (jigsawIsSolved(j.board)) {
+        j.solved = true;
+        setTimeout(jigsawComplete, 240);
+      }
+    }
+
+    function jigsawComplete() {
+      var j = jigsaw;
+      if (!j) return;
+      var boardEl = document.getElementById('jigsaw-board');
+      if (!boardEl) return;
+      boardEl.classList.add('jigsaw-solved');
+
+      // Drop in the 9th piece (the one that was the empty slot) so the picture becomes whole
+      var last = document.createElement('div');
+      last.className = 'jigsaw-tile';
+      last.style.width = j.tileW + 'px';
+      last.style.height = j.tileH + 'px';
+      last.style.backgroundImage = 'url("' + j.src + '")';
+      last.style.backgroundSize = j.boardW + 'px ' + j.boardH + 'px';
+      last.style.backgroundPosition = (-2 * j.tileW) + 'px ' + (-2 * j.tileH) + 'px';
+      last.style.transform = 'translate(' + (2 * j.tileW) + 'px,' + (2 * j.tileH) + 'px) scale(0.55)';
+      last.style.opacity = '0';
+      last.style.transition = 'transform .34s cubic-bezier(.2,.9,.3,1), opacity .26s ease';
+      last.style.pointerEvents = 'none';
+      last.style.zIndex = '2';
+      boardEl.appendChild(last);
+      requestAnimationFrame(function() {
+        last.style.transform = 'translate(' + (2 * j.tileW) + 'px,' + (2 * j.tileH) + 'px) scale(1)';
+        last.style.opacity = '1';
+      });
+
+      // Overlay the whole structure so the final picture is pixel-perfect seamless
+      var full = document.createElement('img');
+      full.src = j.src;
+      full.alt = '';
+      full.style.cssText = 'position:absolute;left:0;top:0;width:' + j.boardW + 'px;height:' + j.boardH + 'px;opacity:0;transition:opacity .34s ease .3s;z-index:3;pointer-events:none;display:block;';
+      boardEl.appendChild(full);
+      requestAnimationFrame(function() { full.style.opacity = '1'; });
+
+      // Let the tiles dissolve underneath the overlay, removing every seam
+      j.tiles.forEach(function(el) {
+        el.style.transition = 'opacity .24s ease .38s';
+        el.style.opacity = '0';
+        el.style.cursor = 'default';
+      });
+
+      var secs = Math.max(1, Math.round((Date.now() - j.start) / 1000));
+      var status = document.getElementById('jigsaw-status');
+      if (status) {
+        status.textContent = '完成！用了 ' + j.moves + ' 步，' + secs + ' 秒';
+        status.classList.add('done');
+      }
+    }
+
+    function exitJigsaw() {
+      jigsaw = null;
+      var c = currentCompound;
+      if (c) {
+        showCompoundResult(c.query, c.enName, c.imageUrl, c.smiles, c.cas, c.trimmed);
+      } else {
+        document.getElementById('compound-result').innerHTML = '';
+      }
+    }
+
+    // ---- Loading animation: swivel last trimmed structure while searching ----
+    const BENZENE_RAW_URL = 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Benzene/PNG';
+    // Pre-trim benzene on page load so the very first search (empty history)
+    // can also show a margin-free swivel. Resolves quickly because trimImageToDataUrl
+    // is fire-and-forget — user clicks "搜索" after the page is already painted,
+    // and the pre-trim is almost always ready by then.
+    var preTrimmedBenzeneDataUrl = null;
+    trimImageToDataUrl(BENZENE_RAW_URL, '300x300', 8).then(function(t) {
+      preTrimmedBenzeneDataUrl = t ? t.dataUrl : null;
+    }).catch(function() {});
+
+    function getLastTrimmedSource() {
+      // Prefer current session's trimmed dataUrl (fastest, in-memory)
+      if (currentCompound && currentCompound.trimmed && currentCompound.trimmed.dataUrl) {
+        return currentCompound.trimmed.dataUrl;
+      }
+      // Otherwise read from history[0]
+      var h = loadHistory(HISTORY_KEY);
+      if (h.length && h[0].trimmedDataUrl) return h[0].trimmedDataUrl;
+      // Fallback: benzene pre-trimmed at page load (margin-free)
+      if (preTrimmedBenzeneDataUrl) return preTrimmedBenzeneDataUrl;
+      return ''; // absolute fallback handled in renderLoadingBox
+    }
+
+    function renderLoadingBox(sourceDataUrl) {
+      var result = document.getElementById('compound-result');
+      var html = '<div class="loading-box">';
+      html += '<div class="loading-swivel-wrap">';
+      html += '<img class="loading-swivel-img" src="' + (sourceDataUrl || BENZENE_RAW_URL) + '" alt="" />';
+      html += '</div>';
+      html += '<div class="loading-dots">正在查询<span class="loading-dots-inner">...</span></div>';
+      html += '</div>';
+      result.innerHTML = html;
+    }
+
+    // Register SW (use relative path for downloaded version)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function() {
         navigator.serviceWorker.register('/sw.js').catch(function() {});
       });
     }
 
-    // Render history on load
+    // Render histories on load
     renderHistory();
+    renderReactionHistory();
   </script>
 </body>
 </html>

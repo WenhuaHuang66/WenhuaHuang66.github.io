@@ -2,8 +2,8 @@
 title: "Chemical Structure Search Tool — Chinese + English Queries"
 date: 2026-11-11
 permalink: /programs/compound-search-app/
-excerpt: "A lightweight PWA tool to search chemical compound structures by Chinese or English name. Integrates PubChem, OPSIN, and translation layers for accurate results."
-description: "Chemical structure search tool supporting Chinese and English queries. Find benzene, aspirin, and other compound structures via PubChem + OPSIN. PWA installable, offline-capable."
+excerpt: "A lightweight PWA for chemical structures: search by Chinese or English name, see CAS numbers, copy clean structure images, build reaction equations, and play a structure jigsaw."
+description: "Chemical structure and reaction search tool with Chinese + English queries, CAS numbers, copyable structure images and a 3x3 structure jigsaw. Powered by PubChem + OPSIN, installable as a PWA."
 keywords: "chemical structure search, compound lookup, PubChem alternative, chemistry tool, benzene structure, aspirin structure, chemical formula, PWA chemistry app"
 collection: portfolio
 classes: wide
@@ -35,9 +35,12 @@ tags:
 
 ### Features
 
-- ✅ **Chinese + English queries** — Input Chinese names (苯, 甲苯, 阿司匹林) or English names (benzene, aspirin)
-- ✅ **3-layer search engine** — 70+ built-in dictionary → MyMemory translation → OPSIN chemistry parser → PubChem structure image
-- ✅ **Local search history** — Auto-saves last 5 searches (browser localStorage, never uploaded)
+- ✅ **Chinese + English queries** — Input Chinese names (苯, 阿司匹林, 香豆素) or English names (benzene, aspirin, coumarin)
+- ✅ **Structure + CAS number** — Every result shows the English name and CAS Registry Number, e.g. Benzene (CAS No. 71-43-2)
+- ✅ **Copy structure** — One tap copies a clean PNG of the structure, ready to paste into Word / PowerPoint / email
+- ✅ **Reaction search** — Type "ethylene+butadiene-->cyclohexene" to get a complete reaction equation, copyable as an image
+- ✅ **Structure jigsaw** — A 3x3 sliding puzzle built from the searched structure, with tear-and-merge animation
+- ✅ **Local history** — Auto-saves the last 5 searches and reactions (browser localStorage, never uploaded)
 - ✅ **PWA installable** — Add to home screen, runs fullscreen like a native app
 - ✅ **Zero dependencies** — Pure HTML + CSS + inline JS, no framework, single file
 

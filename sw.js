@@ -2,7 +2,7 @@
 // Cache the app shell (CSS/JS/icons/manifest) for offline-like feel.
 // API calls (PubChem / OPSIN / MyMemory) are always network-first, never cached.
 
-const APP_SHELL_CACHE = 'app-shell-v3';
+const APP_SHELL_CACHE = 'app-shell-v4';
 const APP_SHELL_ASSETS = [
   '/app/',
   '/',
