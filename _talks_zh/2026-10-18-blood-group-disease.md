@@ -4,6 +4,7 @@ collection: talks_zh
 type: "科普"
 permalink: /zh/popular-science/blood-group-disease
 date: 2026-10-18
+excerpt: "ABO 血型与心血管疾病、癌症、感染性疾病的关联，以及 Rh 血型与妊娠风险。"
 ---
 
 ## 1. ABO 血型与疾病的关联

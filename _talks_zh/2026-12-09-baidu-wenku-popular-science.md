@@ -4,6 +4,7 @@ collection: talks_zh
 type: "科普"
 permalink: /zh/popular-science/baidu-wenku/
 date: 2026-12-10
+excerpt: "32 篇化学科普作品汇总：氨基酸、维生素、糖类、生命起源、有机化学与 CRISPR。"
 ---
 
 我在百度文库撰写了一系列化学科普作品，涵盖氨基酸、维生素、糖类、生命起源等主题。本文汇总了全部 **32 篇**文章，点击标题可跳转至百度文库阅读全文（部分文章可能需要登录或权限）。
