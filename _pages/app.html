@@ -967,6 +967,8 @@ layout: none
     // Render histories on load
     renderHistory();
     renderReactionHistory();
+      // Auto-search when arriving from the homepage with ?q=
+    (function() { try { var q = new URLSearchParams(location.search).get('q'); if (q) { document.getElementById('compound-input').value = q; doSearch(); } } catch (e) {} })();
   </script>
 </body>
 </html>
