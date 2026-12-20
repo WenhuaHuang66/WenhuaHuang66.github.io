@@ -27,6 +27,13 @@ layout: none
     .mode-btn { flex: 1; padding: 10px 8px; background: transparent; border: none; border-radius: 7px; font-size: 15px; cursor: pointer; color: #666; transition: all .15s; }
     .mode-btn.active { background: #fff; color: #0066cc; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
 
+    /* Daily free trial quota */
+    .quota-info { font-size: 12px; color: #888; text-align: center; margin: -10px 0 14px; line-height: 1.4; }
+    .quota-info.low { color: #E67E22; font-weight: 600; }
+    .quota-info.empty { color: #d9534f; font-weight: 600; }
+    .quota-exhausted { background: #fff8ee; border: 1px solid #f3d4a8; border-radius: 10px; padding: 16px; text-align: center; color: #8a5a1b; font-size: 14px; line-height: 1.7; }
+    .quota-exhausted a { color: #0066cc; font-weight: 600; }
+
     .search-row { display: flex; gap: 8px; margin-bottom: 16px; }
     .search-row input { flex: 1; padding: 12px 14px; border: 1.5px solid #ddd; border-radius: 8px; font-size: 16px; outline: none; }
     .search-row input:focus { border-color: #0066cc; box-shadow: 0 0 0 2px rgba(0,102,204,0.15); }
@@ -116,6 +123,7 @@ layout: none
     <button class="mode-btn active" id="mode-compound-btn" onclick="switchMode('compound')">化合物搜索</button>
     <button class="mode-btn" id="mode-reaction-btn" onclick="switchMode('reaction')">反应式搜索</button>
   </div>
+  <div id="quota-info" class="quota-info"></div>
 
   <!-- Compound search mode -->
   <div id="compound-mode">
@@ -161,6 +169,59 @@ layout: none
       t.classList.add('show');
       clearTimeout(t._timer);
       t._timer = setTimeout(function() { t.classList.remove('show'); }, 1800);
+    }
+
+    // ---- Daily free trial quota (online version) ----
+    var DAILY_TRIAL_LIMIT = 10;
+    var QUOTA_STORAGE_KEY = 'csaDailyTrialQuota';
+    var memQuota = { date: '', count: 0 };
+
+    function todayStr() {
+      var d = new Date();
+      var m = d.getMonth() + 1, day = d.getDate();
+      return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
+    }
+    function loadQuota() {
+      var today = todayStr();
+      try {
+        var raw = localStorage.getItem(QUOTA_STORAGE_KEY);
+        if (raw) {
+          var q = JSON.parse(raw);
+          if (q && q.date === today && typeof q.count === 'number') return q;
+        }
+      } catch (e) {}
+      if (memQuota.date === today) return { date: today, count: memQuota.count };
+      return { date: today, count: 0 };
+    }
+    function saveQuota(q) {
+      memQuota = q;
+      try { localStorage.setItem(QUOTA_STORAGE_KEY, JSON.stringify(q)); } catch (e) {}
+    }
+    function getQuotaRemaining() {
+      var q = loadQuota();
+      return Math.max(0, DAILY_TRIAL_LIMIT - q.count);
+    }
+    function renderQuotaInfo() {
+      var el = document.getElementById('quota-info');
+      if (!el) return;
+      var remaining = getQuotaRemaining();
+      el.textContent = remaining > 0
+        ? '在线免费试用：今日剩余 ' + remaining + ' / ' + DAILY_TRIAL_LIMIT + ' 次查询'
+        : '在线免费试用：今日 ' + DAILY_TRIAL_LIMIT + ' 次查询已用完，明天再来吧';
+      el.className = 'quota-info' + (remaining === 0 ? ' empty' : (remaining <= 3 ? ' low' : ''));
+    }
+    function consumeQuota() {
+      var q = loadQuota();
+      if (q.count >= DAILY_TRIAL_LIMIT) return false;
+      q.count += 1;
+      saveQuota(q);
+      renderQuotaInfo();
+      return true;
+    }
+    function showQuotaExhausted(el) {
+      el.innerHTML = '<div class="quota-exhausted">今日免费试用次数已用完（每天 ' + DAILY_TRIAL_LIMIT + ' 次）。<br/>请明天再试，或 <a href="/programs/compound-search-app/" target="_blank" rel="noopener">下载完整版</a> 无限使用。</div>';
+      renderQuotaInfo();
+      showToast('今日免费试用次数已用完');
     }
 
     // ---- LocalStorage history (max 5 entries) ----
@@ -332,6 +393,7 @@ layout: none
       var result = document.getElementById('compound-result');
       var query = input.value.trim();
       if (!query) { result.innerHTML = '请输入化合物名。'; return; }
+      if (!consumeQuota()) { showQuotaExhausted(result); return; }
 
       // Kick off loading swivel animation with last trimmed structure (or benzene fallback)
       jigsaw = null;
@@ -421,6 +483,7 @@ layout: none
 
       var parsed = parseReaction(query);
       if (parsed.error) { result.innerHTML = parsed.error; return; }
+      if (!consumeQuota()) { showQuotaExhausted(result); return; }
 
       result.innerHTML = '正在查询各化合物结构式...';
 
@@ -964,9 +1027,10 @@ layout: none
       });
     }
 
-    // Render histories on load
+    // Render histories & quota on load
     renderHistory();
     renderReactionHistory();
+    renderQuotaInfo();
       // Auto-search when arriving from the homepage with ?q=
     (function() { try { var q = new URLSearchParams(location.search).get('q'); if (q) { document.getElementById('compound-input').value = q; doSearch(); } } catch (e) {} })();
   </script>
