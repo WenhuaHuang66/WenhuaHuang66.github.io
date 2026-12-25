@@ -34,13 +34,16 @@ tags:
 </div>
 
 <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:1.5em 0;">
-  <img src="{{ '/images/pharmmol/difficulty.png' | relative_url }}" alt="Choose a difficulty tier, then pick a structure" style="width:30%;min-width:150px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">
-  <img src="{{ '/images/pharmmol/puzzle.png' | relative_url }}" alt="A 3×3 puzzle in progress" style="width:30%;min-width:150px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">
-  <img src="{{ '/images/pharmmol/complete.png' | relative_url }}" alt="Completed structure with time and move count" style="width:30%;min-width:150px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">
+  <img src="{{ '/images/pharmmol/difficulty.webp' | relative_url }}" alt="Choose a difficulty tier, then pick a structure" loading="lazy" decoding="async" style="width:30%;min-width:150px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">
+  <img src="{{ '/images/pharmmol/puzzle.webp' | relative_url }}" alt="A 3×3 puzzle in progress" loading="lazy" decoding="async" style="width:30%;min-width:150px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">
+  <img src="{{ '/images/pharmmol/complete.webp' | relative_url }}" alt="Completed structure with time and move count" loading="lazy" decoding="async" style="width:30%;min-width:150px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">
 </p>
 
 <p style="text-align:center;margin:1.2em 0 0.4em;">
-  <img src="{{ '/images/pharmmol/demo-en.gif' | relative_url }}" alt="Rebuilding the Keppra structure tile by tile" style="width:280px;max-width:80%;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.14);">
+  <picture>
+    <source srcset="{{ '/images/pharmmol/demo-en.webp' | relative_url }}" type="image/webp">
+    <img src="{{ '/images/pharmmol/demo-en.gif' | relative_url }}" alt="Rebuilding the Keppra structure tile by tile" loading="lazy" decoding="async" style="width:280px;max-width:80%;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.14);">
+  </picture>
 </p>
 <p style="text-align:center;color:#888;font-size:0.85em;margin-top:0;">Levetiracetam (Keppra), 78th by 2009 sales — rebuilt from nine tiles.</p>
 

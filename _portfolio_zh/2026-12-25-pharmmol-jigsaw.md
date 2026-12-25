@@ -37,13 +37,16 @@ tags:
 目前通过 Creem 销售的为**英文界面版本**（界面与文案全英文，适合海外用户与留学生），以美元结算，支持带 Visa / Mastercard 标志的双币信用卡；中文界面版本稍后在国内渠道单独上架。
 
 <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:1.5em 0;">
-  <img src="{{ '/images/pharmmol/difficulty.png' | relative_url }}" alt="先选难度，再选一个结构" style="width:30%;min-width:150px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">
-  <img src="{{ '/images/pharmmol/puzzle.png' | relative_url }}" alt="3×3 拼图进行中" style="width:30%;min-width:150px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">
-  <img src="{{ '/images/pharmmol/complete.png' | relative_url }}" alt="还原完成，显示用时与步数" style="width:30%;min-width:150px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">
+  <img src="{{ '/images/pharmmol/difficulty.webp' | relative_url }}" alt="先选难度，再选一个结构" loading="lazy" decoding="async" style="width:30%;min-width:150px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">
+  <img src="{{ '/images/pharmmol/puzzle.webp' | relative_url }}" alt="3×3 拼图进行中" loading="lazy" decoding="async" style="width:30%;min-width:150px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">
+  <img src="{{ '/images/pharmmol/complete.webp' | relative_url }}" alt="还原完成，显示用时与步数" loading="lazy" decoding="async" style="width:30%;min-width:150px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">
 </p>
 
 <p style="text-align:center;margin:1.2em 0 0.4em;">
-  <img src="{{ '/images/pharmmol/demo.gif' | relative_url }}" alt="逐块还原左乙拉西坦（Keppra）结构" style="width:280px;max-width:80%;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.14);">
+  <picture>
+    <source srcset="{{ '/images/pharmmol/demo.webp' | relative_url }}" type="image/webp">
+    <img src="{{ '/images/pharmmol/demo.gif' | relative_url }}" alt="逐块还原左乙拉西坦（Keppra）结构" loading="lazy" decoding="async" style="width:280px;max-width:80%;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.14);">
+  </picture>
 </p>
 <p style="text-align:center;color:#888;font-size:0.85em;margin-top:0;">左乙拉西坦（Keppra），2009 年销售额第 78 位——由九块拼回。</p>
 
